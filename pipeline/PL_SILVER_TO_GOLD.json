@@ -140,7 +140,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "UPDATE ctrl.audit_log\nSET status='SUCCESS', end_time = SYSUTCDATETIME(), records_written = @{int(activity('Get Gold OutPut').output.pipelineReturnValue.silver_output)}\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}' AND table_id=@{item().table_id};",
+											"value": "UPDATE ctrl.audit_log\nSET status='SUCCESS', end_time = SYSUTCDATETIME(), records_written = @{int(activity('Get Gold Output').output.pipelineReturnValue.gold_output)}\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}' AND table_id=@{item().table_id};",
 											"type": "Expression"
 										}
 									}
