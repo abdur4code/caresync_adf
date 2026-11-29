@@ -135,7 +135,7 @@
 								"waitOnCompletion": true,
 								"parameters": {
 									"run_id": {
-										"value": "@activity('Landing Bronze Silver Pipeline').output.runId",
+										"value": "@activity('Execute_Gold_Full_Load').output.runId",
 										"type": "Expression"
 									}
 								}
