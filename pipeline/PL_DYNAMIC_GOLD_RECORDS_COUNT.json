@@ -259,7 +259,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"expression": {
-						"value": "@and(\n    equals(variables('v_silver_lifecycle'), 'TERMINATED'),\n    equals(variables('v_silver_result'), 'SUCCESS')\n)",
+						"value": "@and(\n    equals(variables('v_gold_lifecycle'), 'TERMINATED'),\n    equals(variables('v_gold_result'), 'SUCCESS')\n)",
 						"type": "Expression"
 					},
 					"ifFalseActivities": [
