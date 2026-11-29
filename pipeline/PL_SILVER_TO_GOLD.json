@@ -113,40 +113,11 @@
 							}
 						},
 						{
-							"name": "Get Gold OutPut",
-							"type": "ExecutePipeline",
-							"dependsOn": [
-								{
-									"activity": "Execute_Gold_Full_Load",
-									"dependencyConditions": [
-										"Succeeded"
-									]
-								}
-							],
-							"policy": {
-								"secureInput": false
-							},
-							"userProperties": [],
-							"typeProperties": {
-								"pipeline": {
-									"referenceName": "PL_DYNAMIC_RECORDS_COUNT",
-									"type": "PipelineReference"
-								},
-								"waitOnCompletion": true,
-								"parameters": {
-									"run_id": {
-										"value": "@activity('Execute_Gold_Full_Load').output.runId",
-										"type": "Expression"
-									}
-								}
-							}
-						},
-						{
 							"name": "Update Success Status",
 							"type": "Script",
 							"dependsOn": [
 								{
-									"activity": "Get Gold OutPut",
+									"activity": "Get Gold Output",
 									"dependencyConditions": [
 										"Succeeded"
 									]
@@ -175,6 +146,35 @@
 									}
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
+							}
+						},
+						{
+							"name": "Get Gold Output",
+							"type": "ExecutePipeline",
+							"dependsOn": [
+								{
+									"activity": "Execute_Gold_Full_Load",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"pipeline": {
+									"referenceName": "PL_DYNAMIC_GOLD_RECORDS_COUNT",
+									"type": "PipelineReference"
+								},
+								"waitOnCompletion": true,
+								"parameters": {
+									"run_id": {
+										"value": "@activity('Execute_Gold_Full_Load').output.runId",
+										"type": "Expression"
+									}
+								}
 							}
 						}
 					]
