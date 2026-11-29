@@ -223,11 +223,6 @@
 				"defaultValue": "a11"
 			}
 		},
-		"variables": {
-			"test": {
-				"type": "String"
-			}
-		},
 		"annotations": []
 	}
 }

@@ -341,8 +341,7 @@
 		],
 		"parameters": {
 			"run_id": {
-				"type": "string",
-				"defaultValue": "631279030537181"
+				"type": "string"
 			}
 		},
 		"variables": {
