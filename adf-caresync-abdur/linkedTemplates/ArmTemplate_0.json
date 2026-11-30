@@ -151,7 +151,7 @@
 						"type": "WebActivity",
 						"dependsOn": [
 							{
-								"activity": "Get_Job_Inner_run_id",
+								"activity": "Filter Gold Task id",
 								"dependencyConditions": [
 									"Succeeded"
 								]
@@ -268,7 +268,7 @@
 									"typeProperties": {
 										"variableName": "v_gold_result",
 										"value": {
-											"value": "@string(\n    coalesce(\n        activity('Get_Gold_Task_Status').output.state.result_state,\n        'UNKNOWN'\n    )\n)",
+											"value": "@string(\n    coalesce(\n        activity('Get_Gold_Task_Status')?.output?.state?.result_state,\n        'UNKNOWN'\n    )\n)",
 											"type": "Expression"
 										}
 									}
@@ -384,6 +384,29 @@
 									}
 								}
 							]
+						}
+					},
+					{
+						"name": "Filter Gold Task id",
+						"type": "Filter",
+						"dependsOn": [
+							{
+								"activity": "Get_Job_Inner_run_id",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"userProperties": [],
+						"typeProperties": {
+							"items": {
+								"value": "@activity('Get_Job_Inner_run_id').output.runs",
+								"type": "Expression"
+							},
+							"condition": {
+								"value": "@equals(string(item().trigger_info.run_id), string(activity('Get_Job_id').output.run_id))",
+								"type": "Expression"
+							}
 						}
 					}
 				],
@@ -1914,6 +1937,23 @@
 											}
 										],
 										"scriptBlockExecutionTimeout": "02:00:00"
+									}
+								},
+								{
+									"name": "Update_Pipeline_Failed",
+									"type": "Fail",
+									"dependsOn": [
+										{
+											"activity": "Ingest from source to silver",
+											"dependencyConditions": [
+												"Failed"
+											]
+										}
+									],
+									"userProperties": [],
+									"typeProperties": {
+										"message": "Inner Pipeline Failed",
+										"errorCode": "500"
 									}
 								}
 							]
