@@ -212,6 +212,23 @@
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
 							}
+						},
+						{
+							"name": "Gold_Pipeline_Failed",
+							"type": "Fail",
+							"dependsOn": [
+								{
+									"activity": "Get Gold Output",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"message": "Internal Gold Pipeline Failed",
+								"errorCode": "500"
+							}
 						}
 					]
 				}
