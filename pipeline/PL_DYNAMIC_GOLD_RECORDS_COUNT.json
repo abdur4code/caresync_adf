@@ -127,7 +127,7 @@
 						"Accept": "application/json"
 					},
 					"url": {
-						"value": "@concat(\n    'https://adb-7405616476980002.2.azuredatabricks.net/api/2.2/jobs/runs/get?run_id=',\n    string(activity('Get_Job_Inner_run_id').output.runs[0].run_id)\n)",
+						"value": "@concat(\n    'https://adb-7405616476980002.2.azuredatabricks.net/api/2.2/jobs/runs/get?run_id=',\n    string(activity('Filter Gold Task id').output.Value[0].run_id)\n)",
 						"type": "Expression"
 					}
 				}
@@ -172,7 +172,7 @@
 									"Accept": "application/json"
 								},
 								"url": {
-									"value": "@concat(\n    'https://adb-7405616476980002.2.azuredatabricks.net/api/2.2/jobs/runs/get?run_id=',\n    string(activity('Get_Job_Run_Task_Key').output.tasks[0].run_id)\n)",
+									"value": "@concat(\n    'https://adb-7405616476980002.2.azuredatabricks.net/api/2.2/jobs/runs/get?run_id=',\n    string(activity('Filter Gold Task id').output.Value[0].run_id)\n)",
 									"type": "Expression"
 								}
 							}
@@ -330,7 +330,7 @@
 									"Accept": "application/json"
 								},
 								"url": {
-									"value": "@concat(\n    'https://adb-7405616476980002.2.azuredatabricks.net/api/2.2/jobs/runs/get-output?run_id=',\n    string(activity('Get_Job_Run_Task_Key').output.tasks[0].run_id)\n)",
+									"value": "@concat(\n    'https://adb-7405616476980002.2.azuredatabricks.net/api/2.2/jobs/runs/get-output?run_id=',\n    string(activity('Filter Gold Task id').output.Value[0].run_id)\n)",
 									"type": "Expression"
 								}
 							}
