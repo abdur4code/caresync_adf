@@ -1,0 +1,12 @@
+{
+	"name": "adf-caresync-abdur",
+	"properties": {
+		"globalParameters": {
+			"email_recipients": {
+				"type": "string",
+				"value": "ar97rahim@gmail.com"
+			}
+		}
+	},
+	"location": "indiasouthcentral"
+}
