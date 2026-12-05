@@ -13,6 +13,10 @@
 			"environment": {
 				"type": "string",
 				"value": "PROD"
+			},
+			"project_name": {
+				"type": "string",
+				"value": "CARESYNC"
 			}
 		}
 	},
