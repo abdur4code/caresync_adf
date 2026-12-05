@@ -17,6 +17,10 @@
 			"project_name": {
 				"type": "string",
 				"value": "CARESYNC"
+			},
+			"support_email": {
+				"type": "string",
+				"value": "abdur.support@xyz.com"
 			}
 		}
 	},
